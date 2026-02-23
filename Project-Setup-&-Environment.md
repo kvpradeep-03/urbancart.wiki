@@ -29,6 +29,9 @@ Ensure the following tools are installed
 git clone https://github.com/yourusername/urbancart.git
 cd urbancart
 ```
+
+---
+
 ## 2. Backend Setup (Django)
 Create virtual environment
 ```
@@ -53,6 +56,8 @@ pip install -r requirements.txt
 ```
 pip install django djangorestframework mysqlclient python-dotenv cloudinary django-cors-headers whitenoise djangorestframework-simplejwt
 ```
+
+---
 
 ## 3. Environment Variables Setup
 
@@ -174,3 +179,122 @@ DEFAULT_FROM_EMAIL=noreply@yourdomain.com
  - ```DEBUG=True``` for local development only
  - Never commit ```.env``` to version control
  - Use strong ```SECRET_KEY``` in production
+
+---
+
+## 4. Database Setup ##
+ In ` settings.py ` use this database setup exactly according to our `.env` context
+```
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": os.getenv("DB_NAME"),
+        "USER": os.getenv("DB_USER"),
+        "PASSWORD": os.getenv("DB_PASSWORD"),
+        "HOST": os.getenv("DB_HOST"),
+        "PORT": os.getenv("DB_PORT"),
+        "OPTIONS": {
+            "ssl_mode": "VERIFY_IDENTITY",
+            "ssl": {"ca": os.getenv("CA_PATH")},
+        },
+    }
+}
+```
+
+After database creation, run:
+```
+python manage.py migrate
+```
+
+---
+
+
+## 5. Create Admin User
+ Admin user who has a privilege to perform all operations at admin pannel.
+```
+python manage.py createsuperuser
+```
+
+Follow prompts to set credentials.
+
+---
+
+
+## 6. Run Backend Server
+To run the server locally
+```
+python manage.py runserver
+```
+
+Backend runs at:
+```
+http://127.0.0.1:8000/
+```
+
+Admin panel:
+```
+http://127.0.0.1:8000/admin/
+```
+
+#### Note ####
+ - The production base url  will be like this
+    ```
+    https://urbancart-w92a.onrender.com
+    ```
+
+---
+
+
+## 7. Frontend Setup
+
+Navigate to frontend directory:
+```
+cd frontend
+```
+
+Install dependencies:
+```
+
+npm install
+```
+
+Start development server:
+```
+
+npm run dev
+```
+Frontend runs at:
+```
+http://localhost:5173
+```
+
+---
+
+## 8. Connecting Frontend & Backend
+
+Ensure frontend API base URL points to:
+```
+http://127.0.0.1:8000/api/
+```
+
+If using environment config:
+```
+
+VITE_API_BASE_URL=http://127.0.0.1:8000/api/
+```
+
+---
+
+## 9. Verify Installation
+
+✔ Backend running <br>
+✔ Frontend running <br>
+✔ Admin panel accessible <br>
+✔ User registration works <br>
+✔ Products load successfully 
+
+If all pass → system is ready.
+
+---
+
+To know about `Dockerization`, `CI/CD workflows` and `Production Environments` move to next pages.
