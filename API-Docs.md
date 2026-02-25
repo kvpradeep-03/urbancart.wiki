@@ -177,7 +177,7 @@ https://urbancart-w92a.onrender.com/api/
 ```
 ### Request
 ```
-POST /auth/user/
+GET /auth/user/
 ```
 
 ### Response
@@ -227,7 +227,7 @@ https://urbancart-w92a.onrender.com/api/
 ```
 ### Request
 ```
-POST /auth/user/
+PATCH /auth/user/
 ```
 ### Form Data
 | Attribute | Description |
@@ -400,7 +400,7 @@ https://urbancart-w92a.onrender.com/api/
 ```
 ### Request
 ```
-POST auth/delete-account/
+DELETE auth/delete-account/
 ```
 ### Note
    - This API endpoint for an authenticated user to delete their own account.
